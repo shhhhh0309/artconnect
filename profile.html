@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Art Connect</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <nav>
+        <h1 class="logo" onclick="location.href='homepage.html'">🎨 ART CONNECT</h1>
+        <section class="nav-links">
+            <button onclick="location.href='homepage.html'">🏠 Home</button>
+            <button onclick="location.href='community.html'">💬 Chat</button>
+            <button onclick="location.href='upload.html'" class="upload-btn">+ Upload</button>
+            <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+        </section>
+    </nav>
+
+    <main>
+        <header class="profile-header">
+            <section class="avatar-section">
+                <article class="avatar-container">
+                    <img id="profilePic" class="profile-pic" style="display:none" alt="Profile">
+                    <span class="avatar" id="avatar">AL</span>
+                </article>
+                <button onclick="changeProfilePicture()" class="edit-avatar-btn">📷</button>
+                <input type="file" id="profilePicInput" accept="image/*" style="display:none">
+            </section>
+            
+            <section class="profile-info">
+                <article class="username-row">
+                    <h2 id="username">ArtLover123</h2>
+                    <button onclick="editUsername()" class="edit-btn">✏️ Edit Username</button>
+                </article>
+                
+                <p id="bio" class="bio">Art enthusiast and creator 🎨</p>
+                <button onclick="editBio()" class="edit-btn">✏️ Edit Bio</button>
+                
+                <section class="stats">
+                    <article>
+                        <strong id="artCount">0</strong>
+                        <span>Artworks</span>
+                    </article>
+                    <article>
+                        <strong id="totalLikes">0</strong>
+                        <span>Total Likes</span>
+                    </article>
+                    <article>
+                        <strong id="followers">250</strong>
+                        <span>Followers</span>
+                    </article>
+                </section>
+            </section>
+        </header>
+
+        <nav class="tabs">
+            <button class="active" onclick="showTab('my')">🖼️ My Artworks</button>
+            <button onclick="showTab('liked')">❤️ Liked</button>
+            <button onclick="showTab('trash')">🗑️ Trash</button>
+        </nav>
+
+        <section id="myTab" class="tab-content active">
+            <article id="myGallery" class="gallery"></article>
+            <article id="noArt" class="empty-state" style="display:none">
+                <h3>No artworks yet! 🎨</h3>
+                <p>Upload your first masterpiece!</p>
+                <button onclick="location.href='upload.html'" class="upload-btn">+ Upload Now</button>
+            </article>
+        </section>
+
+        <section id="likedTab" class="tab-content">
+            <article id="likedGallery" class="gallery"></article>
+            <article id="noLiked" class="empty-state" style="display:none">
+                <h3>No liked artworks yet! 💜</h3>
+                <p>Explore and like some art!</p>
+                <button onclick="location.href='homepage.html'">Explore Gallery</button>
+            </article>
+        </section>
+
+        <section id="trashTab" class="tab-content">
+            <article id="trashGallery" class="gallery"></article>
+            <article id="noTrash" class="empty-state" style="display:none">
+                <h3>Trash is empty 🗑️</h3>
+                <p>Deleted artworks will appear here for recovery.</p>
+            </article>
+        </section>
+    </main>
+
+    <aside id="editBioModal" class="modal">
+        <article class="modal-content">
+            <h2>Edit Bio</h2>
+            <textarea id="bioTextarea" rows="4" placeholder="Tell us about yourself..."></textarea>
+            <section class="btn-group">
+                <button onclick="closeModal('editBioModal')">Cancel</button>
+                <button onclick="saveBio()" class="upload-btn">Save</button>
+            </section>
+        </article>
+    </aside>
+
+    <aside id="editUsernameModal" class="modal">
+        <article class="modal-content">
+            <h2>Edit Username</h2>
+            <input type="text" id="usernameInput" placeholder="Enter new username">
+            <p style="color:#b19cd9;font-size:0.85rem;margin-top:0.5rem">⚠️ This will change your username on all artworks</p>
+            <section class="btn-group">
+                <button onclick="closeModal('editUsernameModal')">Cancel</button>
+                <button onclick="saveUsername()" class="upload-btn">Save</button>
+            </section>
+        </article>
+    </aside>
+
+    <script src="profile.js"></script>
+</body>
+</html>

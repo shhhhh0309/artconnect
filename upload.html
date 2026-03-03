@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Artwork</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.container {
+    width: 500px;
+}
+
+h2 {
+    text-align: center;
+}
+
+#previewArea {
+    border: 2px dashed #444;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+#previewArea:hover {
+    border-color: #da9eff;
+}
+
+#previewContainer img,
+#previewContainer video,
+#previewContainer iframe {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+input, textarea, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+}
+
+textarea {
+    resize: none;
+    height: 80px;
+}
+
+button {
+    background: #da9eff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+#changeBtn {
+    display: none;
+    margin-top: 10px;
+    background: #333;
+    color: white;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #222;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Upload File</h2>
+
+    <form id="uploadForm">
+        <div id="previewArea">
+            <div id="placeholder">Click or Drag & Drop any file here</div>
+            <div id="previewContainer"></div>
+            <button type="button" id="changeBtn">Change File</button>
+            <input type="file" id="fileInput" hidden>
+        </div>
+
+        <input type="text" id="titleInput" placeholder="Title" required>
+        <textarea id="descInput" placeholder="Description" required></textarea>
+
+        <select id="categoryInput">
+            <option value="Art">Art</option>
+            <option value="Music">Music</option>
+            <option value="Video">Video</option>
+            <option value="Document">Document</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" id="submitBtn" disabled>Upload</button>
+    </form>
+</div>
+
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <h3>Upload Successful!</h3>
+    </div>
+</div>
+
+<script src="upload.js"></script>
+</body>
+</html>

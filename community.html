@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Chat - Art Connect</title>
+    <link rel="stylesheet" href="community.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <h1 class="logo" onclick="location.href='homepage.html'">🎨 ART CONNECT</h1>
+        <section class="nav-links">
+            <button onclick="location.href='homepage.html'" class="nav-btn">🏠 Home</button>
+            <button onclick="location.href='profile.html'" class="nav-btn">👤 Profile</button>
+            <button onclick="location.href='dms.html'" class="nav-btn">✉️ DMs</button>
+        </section>
+    </nav>
+
+    <main>
+        <h2 class="title">💬 Community Chat</h2>
+        
+        <section class="chat-container">
+            <section id="messages" class="messages"></section>
+            <section class="input-area">
+                <button onclick="showEmotes()" class="icon-btn">😊</button>
+                <button onclick="document.getElementById('imageInput').click()" class="icon-btn">🖼️</button>
+                <input type="file" id="imageInput" accept="image/*" style="display:none">
+                <input type="text" id="messageInput" placeholder="Type message... (@username to mention)" maxlength="500">
+                <button id="sendBtn" class="btn-send">Send</button>
+            </section>
+        </section>
+    </main>
+
+    <aside id="emoteModal" class="emote-modal">
+        <article class="emote-panel">
+            <h3>Select Emote</h3>
+            <section class="emote-grid">
+                <button onclick="insertEmote('😊')">😊</button>
+                <button onclick="insertEmote('😂')">😂</button>
+                <button onclick="insertEmote('❤️')">❤️</button>
+                <button onclick="insertEmote('👍')">👍</button>
+                <button onclick="insertEmote('🎨')">🎨</button>
+                <button onclick="insertEmote('✨')">✨</button>
+                <button onclick="insertEmote('🔥')">🔥</button>
+                <button onclick="insertEmote('👏')">👏</button>
+                <button onclick="insertEmote('💜')">💜</button>
+                <button onclick="insertEmote('🌟')">🌟</button>
+                <button onclick="insertEmote('😍')">😍</button>
+                <button onclick="insertEmote('🥰')">🥰</button>
+                <button onclick="insertEmote('😎')">😎</button>
+                <button onclick="insertEmote('🤔')">🤔</button>
+                <button onclick="insertEmote('😭')">😭</button>
+                <button onclick="insertEmote('🙌')">🙌</button>
+            </section>
+        </article>
+    </aside>
+
+    <script src="community.js"></script>
+</body>
+</html>

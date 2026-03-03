@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Art Connect</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="login-page">
+        <article class="login-card">
+            <h1 class="logo">🎨 ART CONNECT</h1>
+            <p class="tagline">Where Artists Connect & Create</p>
+            
+            <form id="loginForm" class="auth-form">
+                <input type="email" id="loginEmail" placeholder="Email address" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            
+            <p class="switch-text">
+                New here? <button onclick="showSignup()" class="link-btn">Create Account</button>
+            </p>
+            
+            <button onclick="continueAsGuest()" class="btn-guest">Continue as Guest</button>
+        </article>
+    </main>
+
+    <aside id="signupModal" class="modal">
+        <article class="modal-card">
+            <span class="close" onclick="closeSignup()">&times;</span>
+            <h2>Join Art Connect</h2>
+            
+            <form id="signupForm" class="auth-form">
+                <input type="email" id="signupEmail" placeholder="Email address" required>
+                <input type="text" id="signupUsername" placeholder="Username" required>
+                <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+        </article>
+    </aside>
+
+    <script src="login.js"></script>
+</body>
+</html>

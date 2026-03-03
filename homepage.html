@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Connect</title>
+    <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <h1 class="logo">🎨 ART CONNECT</h1>
+        <input type="text" placeholder="Search artworks..." class="search" id="searchInput">
+        <section class="nav-right">
+            <span class="browse-text" id="browseText"></span>
+            <button onclick="navigateToProfile()" class="nav-btn">👤 Profile</button>
+            <button onclick="navigateToChat()" class="nav-btn">💬 Chat</button>
+            <button onclick="navigateToUpload()" class="upload-btn">Upload</button>
+        </section>
+    </nav>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <button class="active" onclick="filterCategory('all')">All</button>
+        <button onclick="filterCategory('digital')">⚡ Digital Art</button>
+        <button onclick="filterCategory('traditional')">🖌️ Traditional</button>
+        <button onclick="filterCategory('photography')">📷 Photography</button>
+        <button onclick="filterCategory('fantasy')">✨ Fantasy</button>
+        <button onclick="filterCategory('anime')">🎭 Anime</button>
+        <button onclick="filterCategory('concept')">🎨 Concept Art</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section id="gallery" class="gallery"></section>
+        <section id="noArtwork" class="empty-state">
+            <h2>Welcome to Art Connect! 🎨</h2>
+            <p>No artworks yet. Be the first to share!</p>
+            <button onclick="navigateToUpload()" class="upload-btn">Upload Artwork</button>
+        </section>
+    </main>
+
+    <!-- Artwork Modal -->
+    <aside id="artModal" class="modal">
+        <article class="modal-box">
+            <span class="close">&times;</span>
+            <img id="modalImage" alt="Artwork">
+            <section class="modal-details">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                <p class="artist">By <strong id="modalArtist"></strong></p>
+                <button id="modalLikeBtn" class="like-btn">
+                    <span id="modalLikeIcon">🤍</span>
+                    <span id="modalLikeCount">0</span>
+                </button>
+                <h3>💬 Comments</h3>
+                <section id="commentsList" class="comments"></section>
+                <section class="comment-box">
+                    <input type="text" id="commentInput" placeholder="Add a comment...">
+                    <button id="commentBtn">Send</button>
+                </section>
+            </section>
+        </article>
+    </aside>
+
+    <script src="homepage.js"></script>
+</body>
+</html>

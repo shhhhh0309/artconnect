@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎨 ArtConnect — Create Account</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <section class="login-box">
+    <h1>✨ ArtConnect ✨</h1>
+    <p class="tagline">Join the community & unleash your creativity</p>
+
+    <form id="createAccountForm">
+      <div class="input-container">
+        <span class="icon">👤</span>
+        <input type="text" id="username" placeholder="Username" required />
+      </div>
+
+      <div class="input-container">
+        <span class="icon">🔒</span>
+        <input type="password" id="password" placeholder="Password" required minlength="6" />
+      </div>
+
+      <div class="input-container">
+        <span class="icon">🔒</span>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required minlength="6" />
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p id="error-message" style="color:red; display:none; margin-top:10px;"></p>
+
+    <div class="links">
+      <a href="login.html">Back to Login</a>
+    </div>
+
+    <p class="footer">Create, inspire, and connect. Your art journey starts here. 💫</p>
+  </section>
+
+  <script src="create-account.js"></script>
+</body>
+</html>

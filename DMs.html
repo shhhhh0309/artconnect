@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct Messages - Art Connect</title>
+    <link rel="stylesheet" href="dms.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <h1 class="logo" onclick="location.href='homepage.html'">🎨 ART CONNECT</h1>
+        <section class="nav-links">
+            <button onclick="location.href='homepage.html'" class="nav-btn">🏠 Home</button>
+            <button onclick="location.href='profile.html'" class="nav-btn">👤 Profile</button>
+            <button onclick="location.href='community.html'" class="nav-btn">💬 Chat</button>
+        </section>
+    </nav>
+
+    <main>
+        <h2 class="title">✉️ Direct Messages</h2>
+        
+        <section class="dm-container">
+            <aside class="contacts-sidebar">
+                <button onclick="showNewDM()" class="btn-new-dm">+ New Message</button>
+                <section id="contactsList" class="contacts-list"></section>
+            </aside>
+
+            <section class="chat-area">
+                <section id="selectedChat" class="selected-chat">
+                    <p class="empty-chat">Select a conversation or start a new one</p>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <aside id="newDMModal" class="modal">
+        <article class="modal-card">
+            <span class="close" onclick="closeNewDM()">&times;</span>
+            <h3>New Message</h3>
+            <input type="text" id="recipientInput" placeholder="Enter username...">
+            <button onclick="startConversation()" class="btn-primary">Start Chat</button>
+        </article>
+    </aside>
+
+    <aside id="emoteModal" class="modal">
+        <article class="emote-panel">
+            <h3>Select Emote</h3>
+            <section class="emote-grid">
+                <button onclick="insertEmote('😊')">😊</button>
+                <button onclick="insertEmote('😂')">😂</button>
+                <button onclick="insertEmote('❤️')">❤️</button>
+                <button onclick="insertEmote('👍')">👍</button>
+                <button onclick="insertEmote('🎨')">🎨</button>
+                <button onclick="insertEmote('✨')">✨</button>
+                <button onclick="insertEmote('🔥')">🔥</button>
+                <button onclick="insertEmote('👏')">👏</button>
+                <button onclick="insertEmote('💜')">💜</button>
+                <button onclick="insertEmote('🌟')">🌟</button>
+                <button onclick="insertEmote('😍')">😍</button>
+                <button onclick="insertEmote('🥰')">🥰</button>
+                <button onclick="insertEmote('😎')">😎</button>
+                <button onclick="insertEmote('🤔')">🤔</button>
+                <button onclick="insertEmote('😭')">😭</button>
+                <button onclick="insertEmote('🙌')">🙌</button>
+            </section>
+        </article>
+    </aside>
+
+    <script src="dms.js"></script>
+</body>
+</html>
